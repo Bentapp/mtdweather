@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mount Diablo Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="site-title">
+        <h1>Mount Diablo</h1>
+        <span class="station-label">Station SJS02 &middot; Summit</span>
+      </div>
+      <div class="unit-toggle">
+        <button class="toggle-btn active" id="btn-imperial">&deg;F / mph</button>
+        <button class="toggle-btn" id="btn-metric">&deg;C / kph</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="current-conditions">
+      <div class="section-header">
+        <h2>Current Weather</h2>
+        <span class="last-update" id="last-update">Loading&hellip;</span>
+      </div>
+      <div class="cards-grid">
+        <div class="metric-card">
+          <div class="card-label">Temperature</div>
+          <div class="card-value" id="val-temp">&mdash;</div>
+          <div class="card-unit" id="unit-temp">&deg;F</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Humidity</div>
+          <div class="card-value" id="val-humidity">&mdash;</div>
+          <div class="card-unit">%</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Wind Speed</div>
+          <div class="card-value" id="val-windspeed">&mdash;</div>
+          <div class="card-unit" id="unit-wind">mph</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Wind Gust</div>
+          <div class="card-value" id="val-windgust">&mdash;</div>
+          <div class="card-unit" id="unit-gust">mph</div>
+        </div>
+        <div class="metric-card">
+          <div class="card-label">Wind Direction</div>
+          <div class="card-value" id="val-winddir">&mdash;</div>
+          <div class="card-unit" id="val-winddir-deg"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-card">
+        <canvas id="chart-temp-humidity" height="110"></canvas>
+      </div>
+      <div class="chart-card">
+        <canvas id="chart-wind" height="110"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
